@@ -1,0 +1,12 @@
+psycopg2-binary
+pandas
+python-dotenv
+langchain
+langgraph
+openai
+chromadb
+sentence-transformers
+fastapi
+uvicorn
+langchain-openai
+langchain-community

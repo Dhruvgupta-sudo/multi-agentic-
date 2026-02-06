@@ -1,0 +1,1311 @@
+{
+  "tax_knowledge_base": {
+    "version": "AY_2024_25",
+    "last_updated": "2025-02-02",
+    "itr_forms": [
+      {
+        "form_id": "ITR1",
+        "form_name": "SAHAJ",
+        "eligible_taxpayers": [
+          "Resident individuals",
+          "Income up to Rs 50 lakh",
+          "Income from salary/pension",
+          "Income from one house property",
+          "Income from other sources (excluding lottery and racehorses)"
+        ],
+        "disallowed_incomes": [
+          "Income from business or profession",
+          "Capital gains",
+          "Income from more than one house property",
+          "Agricultural income exceeding Rs 5,000",
+          "Winnings from lottery/racehorses",
+          "Foreign assets or income"
+        ],
+        "mandatory_schedules": ["Salary", "House Property", "Other Sources", "TDS"],
+        "residential_status": ["Resident"]
+      },
+      {
+        "form_id": "ITR2",
+        "form_name": "ITR-2",
+        "eligible_taxpayers": [
+          "Individuals and HUFs",
+          "Not having income from business or profession",
+          "Having capital gains",
+          "Having multiple house properties",
+          "Having foreign assets or income",
+          "NRIs"
+        ],
+        "disallowed_incomes": [
+          "Income from business or profession under normal or presumptive provisions"
+        ],
+        "mandatory_schedules": ["Capital Gains", "House Property", "Other Sources", "Foreign Assets (if applicable)"],
+        "residential_status": ["Resident", "Non-Resident", "RNOR"]
+      },
+      {
+        "form_id": "ITR3",
+        "form_name": "ITR-3",
+        "eligible_taxpayers": [
+          "Individuals and HUFs having income from business or profession",
+          "Partners in firms (not LLP partners carrying on profession)"
+        ],
+        "disallowed_incomes": [],
+        "mandatory_schedules": ["Business/Profession", "Capital Gains", "Balance Sheet", "P&L Account"],
+        "residential_status": ["Resident", "Non-Resident", "RNOR"]
+      },
+      {
+        "form_id": "ITR4",
+        "form_name": "SUGAM",
+        "eligible_taxpayers": [
+          "Resident individuals, HUFs and firms (other than LLP)",
+          "Having presumptive business income under Section 44AD/44ADA/44AE",
+          "Total income up to Rs 50 lakh"
+        ],
+        "disallowed_incomes": [
+          "Income from more than one house property",
+          "Capital gains",
+          "Foreign assets or income",
+          "Agricultural income exceeding Rs 5,000"
+        ],
+        "mandatory_schedules": ["Presumptive Income", "House Property (one only)", "Other Sources"],
+        "residential_status": ["Resident"]
+      },
+      {
+        "form_id": "ITR5",
+        "form_name": "ITR-5",
+        "eligible_taxpayers": [
+          "Firms",
+          "LLPs",
+          "AOPs",
+          "BOIs",
+          "Artificial Juridical Persons",
+          "Estates of deceased",
+          "Estates of insolvent",
+          "Business trusts",
+          "Investment funds"
+        ],
+        "disallowed_incomes": [],
+        "mandatory_schedules": ["Business/Profession", "Capital Gains", "Balance Sheet", "P&L Account"],
+        "residential_status": ["Resident", "Non-Resident"]
+      },
+      {
+        "form_id": "ITR6",
+        "form_name": "ITR-6",
+        "eligible_taxpayers": [
+          "Companies other than companies claiming exemption under Section 11"
+        ],
+        "disallowed_incomes": [],
+        "mandatory_schedules": ["Business/Profession", "Capital Gains", "Balance Sheet", "P&L Account", "Manufacturing Account (if applicable)"],
+        "residential_status": ["Resident", "Non-Resident"]
+      },
+      {
+        "form_id": "ITR7",
+        "form_name": "ITR-7",
+        "eligible_taxpayers": [
+          "Persons including companies required to furnish return under Section 139(4A)",
+          "Section 139(4B)",
+          "Section 139(4C)",
+          "Section 139(4D)",
+          "Section 139(4E)",
+          "Section 139(4F)",
+          "Charitable/religious trusts"
+        ],
+        "disallowed_incomes": [],
+        "mandatory_schedules": ["Application of Income", "Corpus Donations", "Accumulation"],
+        "residential_status": ["Resident", "Non-Resident"]
+      }
+    ],
+    "income_classification_rules": [
+      {
+        "rule_id": "INC_SAL_001",
+        "category": "Salary",
+        "description": "Computation of salary income",
+        "applicability_conditions": {
+          "employment_relationship": true
+        },
+        "formula_or_logic": "Gross Salary - Standard Deduction (Rs 50,000) - Professional Tax - Entertainment Allowance (for govt employees)",
+        "components": {
+          "included": [
+            "Basic salary",
+            "Dearness allowance",
+            "House Rent Allowance",
+            "Special allowances",
+            "Bonus",
+            "Commission",
+            "Perquisites",
+            "Profits in lieu of salary",
+            "Pension"
+          ],
+          "exemptions": [
+            {
+              "type": "HRA",
+              "section": "10(13A)",
+              "formula": "Minimum of (Actual HRA received, Rent paid - 10% of salary, 50% of salary for metro/40% for non-metro)"
+            },
+            {
+              "type": "LTA",
+              "section": "10(5)",
+              "limit": "Actual travel cost for 2 journeys in block of 4 years"
+            },
+            {
+              "type": "Standard Deduction",
+              "section": "16(ia)",
+              "limit": 50000
+            }
+          ]
+        },
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "INC_HP_001",
+        "category": "House Property",
+        "description": "Computation of income from house property",
+        "applicability_conditions": {
+          "property_ownership": true
+        },
+        "formula_or_logic": "Net Annual Value - Interest on home loan (u/s 24b)",
+        "nav_calculation": "Gross Annual Value (higher of municipal value, fair rent, actual rent) - Municipal taxes paid",
+        "deductions": [
+          {
+            "type": "Standard Deduction",
+            "section": "24(a)",
+            "rate": 0.30,
+            "base": "Net Annual Value"
+          },
+          {
+            "type": "Interest on home loan",
+            "section": "24(b)",
+            "self_occupied_limit": 200000,
+            "let_out_limit": "No limit",
+            "conditions": "Construction should be completed within 5 years for Rs 2 lakh limit"
+          }
+        ],
+        "self_occupied_property": {
+          "annual_value": 0,
+          "max_properties": 2,
+          "interest_deduction_limit": 200000
+        },
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "INC_BP_001",
+        "category": "Business/Profession",
+        "description": "Normal computation of business/profession income",
+        "applicability_conditions": {
+          "business_or_profession": true,
+          "presumptive_taxation": false
+        },
+        "formula_or_logic": "Gross Receipts - Allowable Expenses + Disallowable Expenses - Depreciation",
+        "allowable_expenses": [
+          "Rent, rates, taxes, repairs",
+          "Cost of raw materials and consumables",
+          "Salary and wages",
+          "Interest on borrowed capital",
+          "Insurance premium",
+          "Depreciation",
+          "Bad debts (if written off in books)",
+          "Contribution to recognized provident fund",
+          "Bonus or commission to employees"
+        ],
+        "disallowable_expenses": [
+          {
+            "section": "40(a)(ia)",
+            "description": "30% of payments to residents without TDS deduction",
+            "rate": 0.30
+          },
+          {
+            "section": "40A(3)",
+            "description": "Cash payments exceeding Rs 10,000 in a day"
+          },
+          {
+            "section": "43B",
+            "description": "Certain deductions allowed only on actual payment"
+          }
+        ],
+        "itr_forms_applicable": ["ITR3", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "INC_BP_002",
+        "category": "Business/Profession",
+        "description": "Presumptive taxation under Section 44AD",
+        "applicability_conditions": {
+          "total_turnover": {"max": 20000000},
+          "taxpayer_type": ["Individual", "HUF", "Partnership Firm"],
+          "business_type": "Not plying, hiring or leasing goods carriages"
+        },
+        "formula_or_logic": "Deemed profit = 8% of total turnover (digital receipts) OR 6% of total turnover (other receipts)",
+        "digital_receipts_rate": 0.06,
+        "other_receipts_rate": 0.08,
+        "no_audit_required": true,
+        "no_books_maintenance_required": true,
+        "lower_income_declaration": {
+          "allowed": false,
+          "consequence": "Audit required if declared profit < deemed profit"
+        },
+        "itr_forms_applicable": ["ITR4"]
+      },
+      {
+        "rule_id": "INC_BP_003",
+        "category": "Business/Profession",
+        "description": "Presumptive taxation under Section 44ADA",
+        "applicability_conditions": {
+          "total_gross_receipts": {"max": 5000000},
+          "taxpayer_type": ["Individual", "HUF", "Partnership Firm"],
+          "profession_type": "Specified professions (legal, medical, engineering, architecture, accountancy, technical consultancy, interior decoration, etc.)"
+        },
+        "formula_or_logic": "Deemed profit = 50% of total gross receipts",
+        "deemed_profit_rate": 0.50,
+        "no_audit_required": true,
+        "no_books_maintenance_required": true,
+        "lower_income_declaration": {
+          "allowed": true,
+          "consequence": "Must maintain books and get audit done"
+        },
+        "itr_forms_applicable": ["ITR4"]
+      },
+      {
+        "rule_id": "INC_BP_004",
+        "category": "Business/Profession",
+        "description": "Presumptive taxation under Section 44AE",
+        "applicability_conditions": {
+          "business_type": "Plying, hiring or leasing goods carriages",
+          "taxpayer_type": ["Individual", "HUF", "Partnership Firm"],
+          "vehicle_ownership": {"max": 10}
+        },
+        "formula_or_logic": "Deemed profit per vehicle = Rs 7,500 per month (heavy goods vehicle) or Rs 1,000 per day (other vehicles) for months/days vehicle owned",
+        "heavy_goods_vehicle_rate_per_month": 7500,
+        "other_vehicle_rate_per_month": 1000,
+        "no_audit_required": true,
+        "no_books_maintenance_required": true,
+        "itr_forms_applicable": ["ITR4"]
+      },
+      {
+        "rule_id": "INC_CG_001",
+        "category": "Capital Gains",
+        "description": "Short-term capital gains on equity shares/units (STT paid)",
+        "applicability_conditions": {
+          "asset_type": "Equity shares or equity-oriented mutual fund units",
+          "stt_paid": true,
+          "holding_period": {"max_months": 12}
+        },
+        "formula_or_logic": "Sale consideration - Cost of acquisition - Expenses on transfer",
+        "tax_rate": 0.15,
+        "section": "111A",
+        "indexation_applicable": false,
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "INC_CG_002",
+        "category": "Capital Gains",
+        "description": "Long-term capital gains on equity shares/units (STT paid)",
+        "applicability_conditions": {
+          "asset_type": "Equity shares or equity-oriented mutual fund units",
+          "stt_paid": true,
+          "holding_period": {"min_months": 12}
+        },
+        "formula_or_logic": "Sale consideration - Cost of acquisition - Expenses on transfer",
+        "tax_rate": 0.10,
+        "exemption_limit": 100000,
+        "section": "112A",
+        "indexation_applicable": false,
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "INC_CG_003",
+        "category": "Capital Gains",
+        "description": "Long-term capital gains on immovable property and other assets",
+        "applicability_conditions": {
+          "asset_type": ["Land", "Building", "Unlisted shares", "Debt mutual funds", "Gold", "Jewelry"],
+          "holding_period_immovable": {"min_months": 24},
+          "holding_period_other": {"min_months": 36}
+        },
+        "formula_or_logic": "Sale consideration - Indexed cost of acquisition - Indexed cost of improvement - Expenses on transfer",
+        "tax_rate": 0.20,
+        "section": "112",
+        "indexation_applicable": true,
+        "cost_inflation_index": "As notified by CBDT for each financial year",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "INC_CG_004",
+        "category": "Capital Gains",
+        "description": "Short-term capital gains on other assets",
+        "applicability_conditions": {
+          "asset_type": "Assets not covered under Section 111A",
+          "holding_period": "Less than 24/36 months depending on asset"
+        },
+        "formula_or_logic": "Sale consideration - Cost of acquisition - Cost of improvement - Expenses on transfer",
+        "tax_treatment": "Added to total income and taxed at slab rates",
+        "indexation_applicable": false,
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "INC_OS_001",
+        "category": "Other Sources",
+        "description": "Income from other sources",
+        "applicability_conditions": {
+          "income_not_classified_elsewhere": true
+        },
+        "includes": [
+          "Interest income (savings, FD, bonds)",
+          "Dividend income",
+          "Income from letting out of machinery, plant, furniture",
+          "Gifts exceeding Rs 50,000",
+          "Winnings from lottery, crossword puzzles, races",
+          "Family pension",
+          "Income from subletting"
+        ],
+        "deductions": [
+          {
+            "type": "Family pension deduction",
+            "section": "57(iia)",
+            "amount": "1/3rd of pension or Rs 15,000, whichever is lower"
+          }
+        ],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      }
+    ],
+    "tax_regime_rules": [
+      {
+        "rule_id": "REG_OLD_001",
+        "regime_type": "Old",
+        "description": "Old tax regime slab rates for individuals below 60 years",
+        "applicability_conditions": {
+          "taxpayer_type": "Individual",
+          "age": {"max": 59},
+          "opted_for_new_regime": false
+        },
+        "slabs": [
+          {"min": 0, "max": 250000, "rate": 0},
+          {"min": 250001, "max": 500000, "rate": 0.05},
+          {"min": 500001, "max": 1000000, "rate": 0.20},
+          {"min": 1000001, "max": null, "rate": 0.30}
+        ],
+        "rebate_87A": {
+          "income_limit": 500000,
+          "rebate_amount": 12500
+        },
+        "surcharge": [
+          {"min": 5000001, "max": 10000000, "rate": 0.10},
+          {"min": 10000001, "max": 20000000, "rate": 0.15},
+          {"min": 20000001, "max": 50000000, "rate": 0.25},
+          {"min": 50000001, "max": null, "rate": 0.37}
+        ],
+        "cess": 0.04,
+        "deductions_allowed": true
+      },
+      {
+        "rule_id": "REG_OLD_002",
+        "regime_type": "Old",
+        "description": "Old tax regime slab rates for senior citizens (60-79 years)",
+        "applicability_conditions": {
+          "taxpayer_type": "Individual",
+          "age": {"min": 60, "max": 79},
+          "opted_for_new_regime": false
+        },
+        "slabs": [
+          {"min": 0, "max": 300000, "rate": 0},
+          {"min": 300001, "max": 500000, "rate": 0.05},
+          {"min": 500001, "max": 1000000, "rate": 0.20},
+          {"min": 1000001, "max": null, "rate": 0.30}
+        ],
+        "rebate_87A": {
+          "income_limit": 500000,
+          "rebate_amount": 12500
+        },
+        "surcharge": [
+          {"min": 5000001, "max": 10000000, "rate": 0.10},
+          {"min": 10000001, "max": 20000000, "rate": 0.15},
+          {"min": 20000001, "max": 50000000, "rate": 0.25},
+          {"min": 50000001, "max": null, "rate": 0.37}
+        ],
+        "cess": 0.04,
+        "deductions_allowed": true
+      },
+      {
+        "rule_id": "REG_OLD_003",
+        "regime_type": "Old",
+        "description": "Old tax regime slab rates for super senior citizens (80+ years)",
+        "applicability_conditions": {
+          "taxpayer_type": "Individual",
+          "age": {"min": 80},
+          "opted_for_new_regime": false
+        },
+        "slabs": [
+          {"min": 0, "max": 500000, "rate": 0},
+          {"min": 500001, "max": 1000000, "rate": 0.20},
+          {"min": 1000001, "max": null, "rate": 0.30}
+        ],
+        "rebate_87A": {
+          "income_limit": 500000,
+          "rebate_amount": 0
+        },
+        "surcharge": [
+          {"min": 5000001, "max": 10000000, "rate": 0.10},
+          {"min": 10000001, "max": 20000000, "rate": 0.15},
+          {"min": 20000001, "max": 50000000, "rate": 0.25},
+          {"min": 50000001, "max": null, "rate": 0.37}
+        ],
+        "cess": 0.04,
+        "deductions_allowed": true
+      },
+      {
+        "rule_id": "REG_NEW_001",
+        "regime_type": "New",
+        "description": "New tax regime slab rates (default from AY 2024-25)",
+        "applicability_conditions": {
+          "taxpayer_type": "Individual",
+          "opted_for_new_regime": true
+        },
+        "slabs": [
+          {"min": 0, "max": 300000, "rate": 0},
+          {"min": 300001, "max": 600000, "rate": 0.05},
+          {"min": 600001, "max": 900000, "rate": 0.10},
+          {"min": 900001, "max": 1200000, "rate": 0.15},
+          {"min": 1200001, "max": 1500000, "rate": 0.20},
+          {"min": 1500001, "max": null, "rate": 0.30}
+        ],
+        "rebate_87A": {
+          "income_limit": 700000,
+          "rebate_amount": 25000
+        },
+        "standard_deduction": 50000,
+        "surcharge": [
+          {"min": 5000001, "max": 10000000, "rate": 0.10},
+          {"min": 10000001, "max": 20000000, "rate": 0.15},
+          {"min": 20000001, "max": 50000000, "rate": 0.25},
+          {"min": 50000001, "max": null, "rate": 0.37}
+        ],
+        "cess": 0.04,
+        "deductions_allowed": false,
+        "allowed_deductions": ["50000 standard deduction on salary", "Employer's contribution to NPS u/s 80CCD(2)", "Transport/conveyance allowance for differently abled"]
+      },
+      {
+        "rule_id": "REG_FIRM_001",
+        "regime_type": "Firm",
+        "description": "Tax rate for partnership firms and LLPs",
+        "applicability_conditions": {
+          "taxpayer_type": ["Partnership Firm", "LLP"]
+        },
+        "tax_rate": 0.30,
+        "surcharge": [
+          {"min": 10000001, "max": null, "rate": 0.12}
+        ],
+        "cess": 0.04
+      },
+      {
+        "rule_id": "REG_COMPANY_001",
+        "regime_type": "Company",
+        "description": "Tax rate for domestic companies",
+        "applicability_conditions": {
+          "taxpayer_type": "Domestic Company"
+        },
+        "default_rate": 0.30,
+        "section_115BA_rate": 0.25,
+        "section_115BAA_rate": 0.22,
+        "section_115BAB_rate": 0.15,
+        "surcharge": [
+          {"min": 10000001, "max": 100000000, "rate": 0.07},
+          {"min": 100000001, "max": null, "rate": 0.12}
+        ],
+        "cess": 0.04,
+        "mat_applicable": true,
+        "mat_rate": 0.15
+      }
+    ],
+    "deduction_rules": [
+      {
+        "rule_id": "DED_80C_001",
+        "section": "80C",
+        "description": "Deduction for specified investments and expenses",
+        "max_limit": 150000,
+        "qualifying_investments": [
+          "Life insurance premium",
+          "EPF/PPF contributions",
+          "NSC, KVP",
+          "ELSS mutual funds",
+          "Sukanya Samriddhi Account",
+          "Senior Citizens Savings Scheme",
+          "5-year bank FD",
+          "Principal repayment of home loan",
+          "Tuition fees (2 children max)",
+          "Stamp duty and registration charges for house property"
+        ],
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80CCD_001",
+        "section": "80CCD(1)",
+        "description": "Deduction for contribution to NPS",
+        "max_limit": 150000,
+        "combined_limit_with": ["80C", "80CCC"],
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80CCD_002",
+        "section": "80CCD(1B)",
+        "description": "Additional deduction for NPS contribution",
+        "max_limit": 50000,
+        "over_and_above": "80C limit",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80CCD_003",
+        "section": "80CCD(2)",
+        "description": "Employer's contribution to NPS",
+        "max_limit_rate": 0.10,
+        "base": "Salary (Basic + DA)",
+        "max_limit_central_govt": 0.14,
+        "over_and_above": "80C and 80CCD(1) limits",
+        "applicable_regimes": ["Old", "New"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80D_001",
+        "section": "80D",
+        "description": "Deduction for health insurance premium",
+        "limits": {
+          "self_family_below_60": 25000,
+          "self_family_above_60": 50000,
+          "parents_below_60": 25000,
+          "parents_above_60": 50000,
+          "preventive_health_checkup": 5000
+        },
+        "max_total_limit": 100000,
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80E_001",
+        "section": "80E",
+        "description": "Deduction for interest on education loan",
+        "max_limit": "No limit",
+        "deduction_period": "8 years from year of commencement of repayment",
+        "qualifying_loan": "For higher education of self, spouse, children",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80G_001",
+        "section": "80G",
+        "description": "Deduction for donations to charitable institutions",
+        "deduction_types": [
+          {
+            "type": "100% without limit",
+            "institutions": ["PM National Relief Fund", "National Defence Fund", "PM CARES Fund"]
+          },
+          {
+            "type": "50% without limit",
+            "institutions": ["Jawaharlal Nehru Memorial Fund", "Prime Minister's Drought Relief Fund"]
+          },
+          {
+            "type": "100% with 10% limit",
+            "institutions": ["Approved charitable institutions", "Govt or local authority for promotion of family planning"]
+          },
+          {
+            "type": "50% with 10% limit",
+            "institutions": ["Other approved charitable institutions"]
+          }
+        ],
+        "qualifying_adjusted_gross_total_income": "Before Chapter VI-A deductions",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80TTA_001",
+        "section": "80TTA",
+        "description": "Deduction for interest on savings account",
+        "max_limit": 10000,
+        "applicable_to": "Individuals and HUFs other than senior citizens",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80TTB_001",
+        "section": "80TTB",
+        "description": "Deduction for interest income for senior citizens",
+        "max_limit": 50000,
+        "applicable_to": "Senior citizens (60 years or above)",
+        "covers": "Interest from savings, FD, recurring deposits",
+        "mutually_exclusive_with": "80TTA",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "DED_80U_001",
+        "section": "80U",
+        "description": "Deduction for differently abled persons",
+        "limits": {
+          "disability_40_to_80": 75000,
+          "severe_disability_above_80": 125000
+        },
+        "applicable_to": "Resident individuals with disability certificate",
+        "applicable_regimes": ["Old"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      }
+    ],
+    "capital_gains_exemptions": [
+      {
+        "rule_id": "CGE_54_001",
+        "section": "54",
+        "description": "Exemption on sale of residential house property",
+        "applicability_conditions": {
+          "asset_sold": "Residential house property",
+          "capital_gain_type": "Long-term",
+          "taxpayer_type": "Individual or HUF"
+        },
+        "reinvestment_conditions": {
+          "purchase_window": "1 year before or 2 years after sale",
+          "construction_window": "3 years after sale",
+          "asset_type": "One residential house in India"
+        },
+        "exemption_formula": "(Capital gain * Investment in new house) / Net consideration",
+        "max_exemption": "Amount of capital gain",
+        "unutilized_amount": "Deposit in Capital Gains Account Scheme before due date of filing return",
+        "holding_requirement": "New house should not be sold within 3 years",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "CGE_54EC_001",
+        "section": "54EC",
+        "description": "Exemption on investment in specified bonds",
+        "applicability_conditions": {
+          "asset_sold": "Land or building or both",
+          "capital_gain_type": "Long-term"
+        },
+        "reinvestment_conditions": {
+          "investment_window": "6 months from date of transfer",
+          "eligible_bonds": ["NHAI bonds", "REC bonds", "Other notified bonds"]
+        },
+        "max_limit": 5000000,
+        "lock_in_period": "5 years",
+        "loan_restriction": "No loan against these bonds",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "CGE_54F_001",
+        "section": "54F",
+        "description": "Exemption on sale of assets other than residential house",
+        "applicability_conditions": {
+          "asset_sold": "Any long-term capital asset other than residential house",
+          "taxpayer_type": "Individual or HUF",
+          "residential_house_owned": "Should not own more than one house on date of transfer (other than new house)"
+        },
+        "reinvestment_conditions": {
+          "purchase_window": "1 year before or 2 years after sale",
+          "construction_window": "3 years after sale",
+          "asset_type": "One residential house in India"
+        },
+        "exemption_formula": "(Capital gain * Investment in new house) / Net consideration",
+        "full_exemption_condition": "Entire net consideration invested",
+        "partial_exemption_formula": "(Capital gain * Amount invested) / Net consideration",
+        "holding_requirement": "New house should not be sold within 3 years",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "CGE_54GB_001",
+        "section": "54GB",
+        "description": "Exemption on transfer of residential property for subscription in equity of eligible startup",
+        "applicability_conditions": {
+          "asset_sold": "Residential property held for more than 2 years",
+          "taxpayer_type": "Individual or HUF",
+          "reinvestment": "Subscription in equity shares of eligible startup"
+        },
+        "reinvestment_conditions": {
+          "investment_window": "6 months from date of transfer",
+          "eligible_company": "Eligible startup under Startup India scheme",
+          "minimum_holding": "More than 50% shares for 5 years",
+          "company_use": "Company should use funds for purchase of new assets"
+        },
+        "max_exemption": 5000000,
+        "lock_in_period": "5 years for shares",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      }
+    ],
+    "depreciation_rules": [
+      {
+        "rule_id": "DEP_001",
+        "category": "Depreciation",
+        "description": "Block of assets and depreciation rates",
+        "applicable_to": "Business/Profession income",
+        "method": "Written Down Value",
+        "rates": {
+          "building": {
+            "rate": 0.10,
+            "description": "Buildings (other than factory buildings and temporary structures)"
+          },
+          "factory_building": {
+            "rate": 0.10,
+            "description": "Factory buildings"
+          },
+          "furniture": {
+            "rate": 0.10,
+            "description": "Furniture and fittings"
+          },
+          "plant_machinery": {
+            "rate": 0.15,
+            "description": "Plant and machinery (general)"
+          },
+          "plant_machinery_higher": {
+            "rate": 0.30,
+            "description": "Motor cars, motor buses, motor lorries, motor taxis (other than used in business of running on hire)"
+          },
+          "plant_machinery_highest": {
+            "rate": 0.40,
+            "description": "Plant and machinery used in business of generation/distribution of power, scientific research, pollution control, etc."
+          },
+          "computers": {
+            "rate": 0.40,
+            "description": "Computers including software"
+          },
+          "intangibles": {
+            "rate": 0.25,
+            "description": "Know-how, patents, copyrights, trademarks, licenses, franchises or any other business or commercial rights"
+          }
+        },
+        "additional_depreciation": {
+          "section": "32(1)(iia)",
+          "rate": 0.20,
+          "applicable_to": "New plant and machinery acquired and used in manufacturing/production",
+          "exclusions": ["Ships", "Aircraft", "Office appliances", "Road transport vehicles", "Assets for running business of generation/distribution of power"]
+        },
+        "itr_forms_applicable": ["ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "DEP_002",
+        "category": "Depreciation",
+        "description": "Special provisions for assets used less than 180 days",
+        "applicability_conditions": {
+          "asset_use_days": {"max": 180}
+        },
+        "depreciation_rate": "50% of normal rate",
+        "itr_forms_applicable": ["ITR3", "ITR4", "ITR5", "ITR6"]
+      }
+    ],
+    "loss_setoff_carryforward_rules": [
+      {
+        "rule_id": "LOSS_SO_001",
+        "category": "Set-off of Losses",
+        "description": "Intra-head set-off within same income head",
+        "rules": [
+          {
+            "head": "Salary",
+            "setoff_allowed": false
+          },
+          {
+            "head": "House Property",
+            "setoff_allowed": true,
+            "within_head": true
+          },
+          {
+            "head": "Business/Profession",
+            "setoff_allowed": true,
+            "within_head": true,
+            "speculative_business_loss": "Can be set off only against speculative business income"
+          },
+          {
+            "head": "Capital Gains",
+            "setoff_allowed": true,
+            "within_head": true,
+            "short_term_loss": "Can be set off against short-term or long-term capital gains",
+            "long_term_loss": "Can be set off only against long-term capital gains"
+          },
+          {
+            "head": "Other Sources",
+            "setoff_allowed": true,
+            "within_head": true,
+            "lottery_loss": "Cannot be set off"
+          }
+        ],
+        "itr_forms_applicable": ["ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "LOSS_SO_002",
+        "category": "Set-off of Losses",
+        "description": "Inter-head set-off between different income heads",
+        "rules": [
+          {
+            "loss_head": "House Property",
+            "setoff_against": ["Salary", "Business/Profession", "Capital Gains", "Other Sources"],
+            "max_limit": 200000
+          },
+          {
+            "loss_head": "Business (Non-speculative)",
+            "setoff_against": ["Salary", "House Property", "Capital Gains", "Other Sources"],
+            "restrictions": "Loss from business with presumptive income cannot be set off against other heads"
+          },
+          {
+            "loss_head": "Speculative Business",
+            "setoff_against": ["Speculative Business only"],
+            "inter_head_allowed": false
+          },
+          {
+            "loss_head": "Short-term Capital Loss",
+            "setoff_against": ["Capital Gains only"],
+            "inter_head_allowed": false
+          },
+          {
+            "loss_head": "Long-term Capital Loss",
+            "setoff_against": ["Long-term Capital Gains only"],
+            "inter_head_allowed": false
+          }
+        ],
+        "itr_forms_applicable": ["ITR2", "ITR3", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "LOSS_CF_001",
+        "category": "Carry Forward of Losses",
+        "description": "Carry forward and set-off of business losses",
+        "section": "72",
+        "carry_forward_period": 8,
+        "conditions": {
+          "return_filing": "Return must be filed within due date u/s 139(1)",
+          "setoff_against": "Business/Profession income only"
+        },
+        "itr_forms_applicable": ["ITR3", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "LOSS_CF_002",
+        "category": "Carry Forward of Losses",
+        "description": "Carry forward of speculative business losses",
+        "section": "73",
+        "carry_forward_period": 4,
+        "conditions": {
+          "return_filing": "Return must be filed within due date u/s 139(1)",
+          "setoff_against": "Speculative business income only"
+        },
+        "itr_forms_applicable": ["ITR3", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "LOSS_CF_003",
+        "category": "Carry Forward of Losses",
+        "description": "Carry forward of capital losses",
+        "section": "74",
+        "carry_forward_period": 8,
+        "conditions": {
+          "return_filing": "Return must be filed within due date u/s 139(1)",
+          "short_term_loss_setoff": "Against any capital gains",
+          "long_term_loss_setoff": "Against long-term capital gains only"
+        },
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "LOSS_CF_004",
+        "category": "Carry Forward of Losses",
+        "description": "Carry forward of house property losses",
+        "section": "71B",
+        "carry_forward_period": 8,
+        "conditions": {
+          "return_filing": "Can be carried forward even if return not filed within due date",
+          "setoff_against": "House property income only"
+        },
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "LOSS_CF_005",
+        "category": "Carry Forward of Losses",
+        "description": "Carry forward of losses from specified business u/s 35AD",
+        "section": "73A",
+        "carry_forward_period": "Indefinite",
+        "conditions": {
+          "return_filing": "Return must be filed within due date u/s 139(1)",
+          "setoff_against": "Income from same specified business only"
+        },
+        "itr_forms_applicable": ["ITR3", "ITR5", "ITR6"]
+      }
+    ],
+    "tax_credits": [
+      {
+        "rule_id": "TC_TDS_001",
+        "category": "TDS Credit",
+        "description": "Credit for tax deducted at source",
+        "applicable_incomes": ["Salary", "Interest", "Commission", "Professional fees", "Rent", "Contract payments"],
+        "verification": "Form 26AS, AIS, TIS",
+        "claim_procedure": "Auto-populated in ITR from Form 26AS",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "TC_TCS_001",
+        "category": "TCS Credit",
+        "description": "Credit for tax collected at source",
+        "applicable_transactions": ["Sale of goods", "Remittance under LRS", "Sale of motor vehicle", "Overseas tour packages"],
+        "verification": "Form 26AS, AIS",
+        "claim_procedure": "Auto-populated in ITR from Form 26AS",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "TC_ADV_001",
+        "category": "Advance Tax",
+        "description": "Credit for advance tax paid",
+        "payment_due_dates": [
+          {"installment": 1, "due_date": "15-Jun", "percentage": 0.15},
+          {"installment": 2, "due_date": "15-Sep", "percentage": 0.45},
+          {"installment": 3, "due_date": "15-Dec", "percentage": 0.75},
+          {"installment": 4, "due_date": "15-Mar", "percentage": 1.00}
+        ],
+        "exemptions": [
+          "Senior citizens without business income",
+          "Taxpayers opting for presumptive taxation u/s 44AD/44ADA"
+        ],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "TC_SAT_001",
+        "category": "Self-Assessment Tax",
+        "description": "Tax paid along with return filing",
+        "payment_timing": "Before filing return",
+        "includes": "Balance tax after adjusting TDS, TCS, advance tax, relief u/s 89, 90, 91",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      }
+    ],
+    "compliance_and_penalties": [
+      {
+        "rule_id": "COMP_DUE_001",
+        "category": "Filing Deadlines",
+        "description": "Due dates for filing ITR",
+        "deadlines": [
+          {
+            "taxpayer_category": "Individual/HUF not requiring audit",
+            "due_date": "31st July of assessment year"
+          },
+          {
+            "taxpayer_category": "Individual/HUF requiring audit",
+            "due_date": "31st October of assessment year"
+          },
+          {
+            "taxpayer_category": "Partnership firms/LLPs/Companies requiring audit",
+            "due_date": "31st October of assessment year"
+          },
+          {
+            "taxpayer_category": "Company requiring transfer pricing report",
+            "due_date": "30th November of assessment year"
+          }
+        ],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_AUDIT_001",
+        "category": "Audit Requirements",
+        "description": "Tax audit requirements under Section 44AB",
+        "section": "44AB",
+        "conditions": [
+          {
+            "business_type": "Business",
+            "turnover_limit": 10000000,
+            "audit_required": true,
+            "exemption": "Cash transactions < 5% of total payments and receipts allows limit of Rs 10 crore"
+          },
+          {
+            "business_type": "Profession",
+            "gross_receipts_limit": 5000000,
+            "audit_required": true,
+            "exemption": "Cash transactions < 5% allows limit of Rs 50 lakh"
+          },
+          {
+            "business_type": "Presumptive taxation u/s 44AD",
+            "declared_income_less_than_deemed": true,
+            "audit_required": true
+          },
+          {
+            "business_type": "Presumptive taxation u/s 44ADA",
+            "declared_income_less_than_deemed": true,
+            "audit_required": true
+          }
+        ],
+        "audit_report": "Form 3CA/3CB and 3CD",
+        "due_date": "30th September of assessment year",
+        "itr_forms_applicable": ["ITR3", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "COMP_LATE_001",
+        "category": "Late Filing Fee",
+        "description": "Fee for late filing u/s 234F",
+        "section": "234F",
+        "fee_structure": [
+          {
+            "total_income": {"max": 500000},
+            "late_fee": 1000
+          },
+          {
+            "total_income": {"min": 500001},
+            "late_fee": 5000
+          }
+        ],
+        "max_fee": 5000,
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_INT_234A",
+        "category": "Interest",
+        "description": "Interest for delay in filing return",
+        "section": "234A",
+        "interest_rate": 0.01,
+        "calculation_period": "From due date to actual filing date",
+        "charged_on": "Tax payable after reducing prepaid taxes",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_INT_234B",
+        "category": "Interest",
+        "description": "Interest for default in payment of advance tax",
+        "section": "234B",
+        "interest_rate": 0.01,
+        "calculation_period": "From 1st April of assessment year to date of filing",
+        "charged_on": "Shortfall in advance tax (less than 90% of assessed tax)",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_INT_234C",
+        "category": "Interest",
+        "description": "Interest for deferment of advance tax installments",
+        "section": "234C",
+        "interest_rate": 0.01,
+        "calculation": "Simple interest on shortfall in each installment",
+        "installments": [
+          {"due_date": "15-Jun", "required_percentage": 0.15},
+          {"due_date": "15-Sep", "required_percentage": 0.45},
+          {"due_date": "15-Dec", "required_percentage": 0.75},
+          {"due_date": "15-Mar", "required_percentage": 1.00}
+        ],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      }
+    ],
+    "validation_constraints": [
+      {
+        "rule_id": "VAL_001",
+        "constraint_type": "Mandatory Fields",
+        "description": "PAN is mandatory for all ITRs",
+        "field": "PAN",
+        "validation": "10-character alphanumeric in format: 5 letters + 4 digits + 1 letter",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "VAL_002",
+        "constraint_type": "Mandatory Fields",
+        "description": "Aadhaar number is mandatory (subject to exemptions)",
+        "field": "Aadhaar",
+        "validation": "12-digit number",
+        "exemptions": ["Non-residents", "Not assigned Aadhaar", "Age above 80 years"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "VAL_003",
+        "constraint_type": "Cross-validation",
+        "description": "Total income in summary should match sum of all income heads",
+        "formula": "Total Income = Salary + House Property + Business/Profession + Capital Gains + Other Sources - Losses set-off",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "VAL_004",
+        "constraint_type": "Cross-validation",
+        "description": "Tax payable should match computed tax from slabs",
+        "formula": "Tax on Total Income = (Sum of tax on each slab) + Surcharge + Cess - Rebate u/s 87A",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "VAL_005",
+        "constraint_type": "Logical Constraint",
+        "description": "If claiming deduction under Section 80C, investment proofs required",
+        "condition": "Deduction under 80C > 0",
+        "requirement": "Details of investments/expenses with supporting documents",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "VAL_006",
+        "constraint_type": "Logical Constraint",
+        "description": "HRA exemption cannot exceed actual HRA received",
+        "condition": "HRA exemption claimed > 0",
+        "validation": "HRA exemption <= Actual HRA received",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "VAL_007",
+        "constraint_type": "Logical Constraint",
+        "description": "Capital gains exemption u/s 54 limited to capital gain or investment, whichever is lower",
+        "condition": "Exemption u/s 54 claimed > 0",
+        "validation": "Exemption <= MIN(Capital Gain, Investment in new house)",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "VAL_008",
+        "constraint_type": "Business Rules",
+        "description": "If opting for presumptive taxation u/s 44AD, turnover should not exceed Rs 2 crore",
+        "condition": "Presumptive taxation u/s 44AD opted",
+        "validation": "Total turnover <= 20000000",
+        "itr_forms_applicable": ["ITR4"]
+      },
+      {
+        "rule_id": "VAL_009",
+        "constraint_type": "Business Rules",
+        "description": "TDS credit should match Form 26AS entries",
+        "condition": "TDS claimed > 0",
+        "validation": "TDS claimed should be reconciled with Form 26AS",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "VAL_010",
+        "constraint_type": "Date Validation",
+        "description": "Date of birth should be valid and taxpayer should be alive",
+        "validation": "DOB should be less than current date and age should be reasonable",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      }
+    ],
+    "computation_formulas": [
+      {
+        "rule_id": "COMP_GTI_001",
+        "formula_name": "Gross Total Income",
+        "description": "Computation of Gross Total Income",
+        "formula": "GTI = Income from Salary + Income from House Property + Profits from Business/Profession + Capital Gains + Income from Other Sources",
+        "applicability": "All taxpayers",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "COMP_TI_001",
+        "formula_name": "Total Income",
+        "description": "Computation of Total Income (Taxable Income)",
+        "formula": "Total Income = Gross Total Income - Deductions under Chapter VI-A - Losses set-off/brought forward",
+        "applicability": "All taxpayers",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "COMP_TAX_001",
+        "formula_name": "Tax on Total Income",
+        "description": "Computation of tax liability before cess",
+        "formula": "Tax = Tax as per slab rates + Surcharge (if applicable)",
+        "applicability": "Individuals, HUFs",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "COMP_TAX_002",
+        "formula_name": "Total Tax Liability",
+        "description": "Total tax liability including cess",
+        "formula": "Total Tax = (Tax on Total Income + Surcharge) * (1 + Cess rate) - Rebate u/s 87A - Relief u/s 89/90/91",
+        "cess_rate": 0.04,
+        "applicability": "All taxpayers",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "COMP_TAX_003",
+        "formula_name": "Tax Payable/Refundable",
+        "description": "Net tax payable or refundable",
+        "formula": "Tax Payable = Total Tax Liability - TDS - TCS - Advance Tax - Self Assessment Tax + Interest u/s 234A/234B/234C + Fee u/s 234F",
+        "result_interpretation": {
+          "positive": "Tax payable",
+          "negative": "Refund due"
+        },
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_SURCHARGE_001",
+        "formula_name": "Surcharge Computation",
+        "description": "Surcharge on tax for high income earners",
+        "formula": "Surcharge = Tax on Total Income * Applicable Surcharge Rate",
+        "marginal_relief": "If increase in tax (including surcharge) exceeds income above threshold, surcharge limited to excess income",
+        "applicability": "Income above Rs 50 lakh",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6"]
+      },
+      {
+        "rule_id": "COMP_HRA_001",
+        "formula_name": "HRA Exemption",
+        "description": "House Rent Allowance exemption computation",
+        "formula": "Minimum of: (a) Actual HRA received, (b) Rent paid - 10% of salary, (c) 50% of salary (metro) or 40% of salary (non-metro)",
+        "salary_definition": "Basic + DA (if part of retirement benefits)",
+        "metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "COMP_234A_001",
+        "formula_name": "Interest u/s 234A",
+        "description": "Interest for delay in filing return",
+        "formula": "Interest = (Tax payable - Prepaid taxes) * 1% * Number of months of delay",
+        "month_calculation": "Part of month counted as full month",
+        "max_delay_months": "N/A (continues till filing)",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_234B_001",
+        "formula_name": "Interest u/s 234B",
+        "description": "Interest for default in payment of advance tax",
+        "formula": "Interest = (Assessed tax - Advance tax paid) * 1% * Number of months from April to filing month",
+        "threshold": "If advance tax paid >= 90% of assessed tax, no interest",
+        "month_calculation": "From 1st April of AY to date of determination of tax",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      },
+      {
+        "rule_id": "COMP_234C_001",
+        "formula_name": "Interest u/s 234C",
+        "description": "Interest for deferment of advance tax",
+        "formula": "Simple interest @ 1% p.m. on shortfall in each installment for months of deferment",
+        "installment_requirements": [
+          {"date": "15-Jun", "percentage": 0.15, "months": 3},
+          {"date": "15-Sep", "percentage": 0.45, "months": 3},
+          {"date": "15-Dec", "percentage": 0.75, "months": 3},
+          {"date": "15-Mar", "percentage": 1.00, "months": 1}
+        ],
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4", "ITR5", "ITR6", "ITR7"]
+      }
+    ],
+    "special_provisions": [
+      {
+        "rule_id": "SP_115BAC_001",
+        "section": "115BAC",
+        "description": "Concessional tax regime for individuals and HUFs",
+        "effective_from": "AY 2021-22",
+        "default_regime_from": "AY 2024-25",
+        "tax_rates": "As per REG_NEW_001",
+        "conditions": {
+          "deductions_not_allowed": [
+            "Standard deduction u/s 16(ia) except Rs 50,000",
+            "Entertainment allowance, professional tax",
+            "Interest u/s 24(b) on self-occupied/vacant property",
+            "Chapter VI-A deductions except 80CCD(2) and 80JJAA",
+            "Deduction u/s 57 for family pension",
+            "Exemptions like HRA, LTA under Section 10"
+          ]
+        },
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "SP_89_001",
+        "section": "89",
+        "description": "Relief for salary received in arrears or advance",
+        "applicability": "Salary arrears, family pension, gratuity, commuted pension, compensation",
+        "computation_method": "Tax on total income with and without arrears; relief = difference",
+        "itr_forms_applicable": ["ITR1", "ITR2", "ITR3", "ITR4"]
+      },
+      {
+        "rule_id": "SP_90_91_001",
+        "section": "90/91",
+        "description": "Relief for double taxation (DTAA)",
+        "applicability": "Income earned in foreign country and taxed there",
+        "relief_methods": [
+          "Exemption method",
+          "Credit method (tax paid in foreign country)"
+        ],
+        "requirement": "Tax residency certificate from foreign country",
+        "itr_forms_applicable": ["ITR2", "ITR3"]
+      },
+      {
+        "rule_id": "SP_115BBE_001",
+        "section": "115BBE",
+        "description": "Tax on unexplained income/credits/investments",
+        "tax_rate": 0.60,
+        "cess": 0.04,
+        "total_effective_rate": 0.624,
+        "no_deduction_allowed": true,
+        "no_setoff_allowed": true,
+        "applicability": [
+          "Unexplained cash credits u/s 68",
+          "Unexplained investments u/s 69",
+          "Unexplained money, bullion, jewelry u/s 69A",
+          "Undisclosed investments u/s 69B",
+          "Amount borrowed or repaid on hundi u/s 69C",
+          "Unexplained expenditure u/s 69C"
+        ],
+        "itr_forms_applicable": ["ITR2", "ITR3", "ITR5", "ITR6"]
+      }
+    ]
+  }
+}

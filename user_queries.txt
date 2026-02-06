@@ -1,0 +1,26 @@
+# Sample Queries for Testing the Financial Intelligence System
+
+Copy and paste these into the application to test different capabilities.
+
+### 1. Invoice Queries (Financial Data)
+- "Show me all invoices for client 'Romero Inc'."
+- "What is the total sales amount for 2023?"
+- "Who are the top 5 clients by total revenue?"
+- "List the invoices generated in October 2024."
+- "How much did 'Stark Industries' spend?" (Note: Replace with a real client name if Stark Industries doesn't exist)
+
+### 2. Tax Rule Queries (Legal Knowledge)
+- "What is the standard deduction for salaried employees?"
+- "What is the tax rate for domestic companies?"
+- "Is rent paid deductible under 80C?"
+- "Explain Section 80D regarding health insurance."
+- "What are the compliance requirements for GST?"
+
+### 3. ITR Generation (Reasoning Engine)
+- "Generate ITR for Romero Inc"
+- "Prepare tax return for 'Wayne Enterprises'"
+- "Calculate tax liability for client 'Umbrella Corp'"
+
+### 4. General / Mixed
+- "Who is 'Romero Inc'?"
+- "Tell me about tax deductions."
