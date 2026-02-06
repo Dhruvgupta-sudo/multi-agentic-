@@ -33,3 +33,5 @@
   - [x] **Frontend**: Initialize Vite React project <!-- id: 26 -->
   - [x] **Frontend**: Build Chat UI components <!-- id: 27 -->
   - [x] **Integration**: Connect React to FastAPI <!-- id: 28 -->
+- [x] **Improvement: UI Formatting** <!-- id: 29 -->
+  - [x] **Fix**: Pretty print or format JSON output for ITR/legal queries in the chat UI <!-- id: 30 -->

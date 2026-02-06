@@ -173,28 +173,70 @@ th {
 
 /* ITR Card */
 .itr-card {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
   border-radius: 8px;
-  padding: 1rem;
+  padding: 1.25rem;
   margin-top: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
 .itr-header {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 600;
-  color: #166534;
-  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.75rem;
 }
 
-.itr-card pre {
-  margin: 0;
-  font-family: "Fira Code", monospace;
+.itr-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.itr-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.itr-row.total {
+  font-weight: 600;
+  color: #334155;
+  margin-top: 0.25rem;
+}
+
+.itr-row.highlight {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  padding: 0.5rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.itr-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0.25rem 0;
+}
+
+.itr-notes {
+  margin-top: 1rem;
   font-size: 0.85rem;
-  color: #14532d;
-  overflow-x: auto;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-style: italic;
+  border: 1px dashed #cbd5e1;
 }
 
 /* Input Area */
@@ -247,4 +289,115 @@ button:disabled {
 .typing {
   font-style: italic;
   color: #64748b;
+}
+
+/* Tax Rule Card */
+.tax-rules-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.tax-rule-card {
+  background: #fff;
+  border-left: 4px solid #f59e0b;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px; /* Ensure overrides */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.tax-rule-header {
+  background: #fffbeb;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #fef3c7;
+}
+
+.rule-id {
+  font-weight: 700;
+  color: #b45309;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.rule-category {
+  font-size: 0.75rem;
+  background: #fcd34d;
+  color: #78350f;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.tax-rule-body {
+  padding: 1rem;
+}
+
+.rule-description {
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.meta-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  align-items: flex-start;
+}
+
+.meta-key {
+  color: #6b7280;
+  min-width: 100px;
+  text-transform: capitalize;
+}
+
+.meta-val {
+  color: #374151;
+  font-family: "Inter", sans-serif; /* Revert to normal font for complex data */
+  background: transparent;
+  padding: 0;
+  width: 100%;
+}
+
+/* Recursive JSON styling */
+.nested-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nested-item {
+  background: #f3f4f6;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.nested-obj {
+  display: flex;
+  flex-direction: column;
+  padding-left: 0.25rem;
+}
+
+.nested-row {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.nested-key {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.nested-val {
+  color: #111827;
 }

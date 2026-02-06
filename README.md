@@ -65,7 +65,7 @@ pip install -r requirements.txt
 Create a `.env` file in the root directory based on the following template:
 
 ```ini
-DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
+DATABASE_URL="postgresql://neondb_owner:npg_18sbJykfNTPe@ep-misty-snow-ahgc1are-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 LLM_PROVIDER=openai
 LLM_MODEL=gpt-4
 LLM_API_KEY=sk-your-openai-api-key

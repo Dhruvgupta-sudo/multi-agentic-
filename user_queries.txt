@@ -4,9 +4,9 @@ Copy and paste these into the application to test different capabilities.
 
 ### 1. Invoice Queries (Financial Data)
 - "Show me all invoices for client 'Romero Inc'."
-- "What is the total sales amount for 2023?"
+- "What is the total sales amount for 2013?"
 - "Who are the top 5 clients by total revenue?"
-- "List the invoices generated in October 2024."
+- "List the invoices generated in October 2017."
 - "How much did 'Stark Industries' spend?" (Note: Replace with a real client name if Stark Industries doesn't exist)
 
 ### 2. Tax Rule Queries (Legal Knowledge)

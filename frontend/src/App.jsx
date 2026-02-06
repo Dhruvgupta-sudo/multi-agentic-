@@ -63,6 +63,43 @@ function App() {
     if (e.key === "Enter") sendMessage();
   };
 
+  // Helper to render nested JSON cleanly
+  const renderJSON = (data) => {
+    if (data === null || data === undefined) return "N/A";
+    
+    if (Array.isArray(data)) {
+      if (data.length === 0) return "[]";
+      // If array of objects, try to make it look like a list/grid
+      if (typeof data[0] === 'object') {
+         return (
+           <div className="nested-list">
+             {data.map((item, i) => (
+               <div key={i} className="nested-item">
+                 {renderJSON(item)}
+               </div>
+             ))}
+           </div>
+         );
+      }
+      return `[${data.join(", ")}]`;
+    }
+
+    if (typeof data === 'object') {
+       return (
+         <div className="nested-obj">
+            {Object.entries(data).map(([k, v]) => (
+               <div key={k} className="nested-row">
+                  <span className="nested-key">{k.replace(/_/g, " ")}: </span>
+                  <span className="nested-val">{renderJSON(v)}</span>
+               </div>
+            ))}
+         </div>
+       );
+    }
+
+    return String(data);
+  };
+
   return (
     <div className="app-container">
       <header className="header">
@@ -106,19 +143,96 @@ function App() {
               )}
 
               {msg.data && msg.intent === "TAX_RULE_QUERY" && Array.isArray(msg.data) && (
-                 <ul className="rule-list">
-                    {msg.data.map((rule, idx) => (
-                       <li key={idx}>{rule}</li>
-                    ))}
-                 </ul>
+                 <div className="tax-rules-container">
+                    {msg.data.map((ruleStr, idx) => {
+                      // Parse "Category: <cat>\n<json>"
+                      let category = "General";
+                      let content = ruleStr;
+                      let ruleData = null;
+
+                      if (ruleStr.includes("Category:")) {
+                        const parts = ruleStr.split("\n");
+                        category = parts[0].replace("Category:", "").trim();
+                        content = parts.slice(1).join("\n");
+                      }
+
+                      try {
+                        ruleData = JSON.parse(content);
+                      } catch (e) {
+                        console.error("Failed to parse tax rule JSON", e);
+                      }
+
+                      return (
+                        <div key={idx} className="tax-rule-card">
+                           <div className="tax-rule-header">
+                              <span className="rule-id">{ruleData?.rule_id || "Rule"}</span>
+                              <span className="rule-category">{category}</span>
+                           </div>
+                           
+                           <div className="tax-rule-body">
+                              {ruleData ? (
+                                <>
+                                  <div className="rule-description">{ruleData.description}</div>
+                                  <div className="rule-meta">
+                                    {Object.entries(ruleData).map(([key, val]) => {
+                                      if (["rule_id", "description", "regime_type"].includes(key)) return null;
+                                      return (
+                                        <div key={key} className="meta-row">
+                                          <span className="meta-key">{key.replace(/_/g, " ")}:</span>
+                                          <span className="meta-val">
+                                            {renderJSON(val)}
+                                          </span>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </>
+                              ) : (
+                                <div className="rule-text">{content}</div>
+                              )}
+                           </div>
+                        </div>
+                      );
+                    })}
+                 </div>
               )}
 
               {msg.data && msg.intent === "ITR_GENERATION" && (
                 <div className="itr-card">
                    <div className="itr-header">
-                      <FileText size={20} /> Tax Return (Generated)
+                      <Calculator size={20} /> 
+                      <span>Tax Return: {msg.data.taxpayer} ({msg.data.assessment_year})</span>
                    </div>
-                   <pre>{JSON.stringify(msg.data, null, 2)}</pre>
+                   
+                   <div className="itr-details">
+                      <div className="itr-row">
+                        <span className="label">Gross Income:</span>
+                        <span className="value">${msg.data.computation.gross_total_income?.toLocaleString()}</span>
+                      </div>
+                      <div className="itr-row">
+                        <span className="label">Deductions:</span>
+                        <span className="value">-${msg.data.computation.deductions?.toLocaleString()}</span>
+                      </div>
+                      <div className="itr-row total">
+                        <span className="label">Taxable Income:</span>
+                        <span className="value">${msg.data.computation.taxable_income?.toLocaleString()}</span>
+                      </div>
+                      <div className="itr-divider"></div>
+                      <div className="itr-row">
+                        <span className="label">Tax Rate:</span>
+                        <span className="value">{msg.data.computation.tax_rate_applied}</span>
+                      </div>
+                      <div className="itr-row highlight">
+                        <span className="label">Tax Liability:</span>
+                        <span className="value">${msg.data.computation.tax_liability?.toLocaleString()}</span>
+                      </div>
+                   </div>
+
+                   {msg.data.notes && (
+                     <div className="itr-notes">
+                        <strong>Note:</strong> {msg.data.notes}
+                     </div>
+                   )}
                 </div>
               )}
             </div>
